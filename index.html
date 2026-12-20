@@ -3,182 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TM TradingX - Tahir Manzoor</title>
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0a1a2f">
-<link rel="apple-touch-icon" href="https://i.ibb.co/R47N799z/founder.jpg">
+<title>TM TradingX - Pro</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a1a2f;color:white;padding:15px}
-h1{font-size:26px;text-align:center;margin:15px 0} h1 span{color:#facc15}
-h2{color:#facc15;margin:25px 0 12px;font-size:22px}
-.card{background:#0f233f;border:1px solid #2a4a7a;border-radius:16px;padding:15px;margin-bottom:15px}
-img{width:100%;border-radius:14px;display:block}
-.btn{display:block;background:#22c55e;color:white;text-align:center;padding:15px;border-radius:30px;font-weight:bold;text-decoration:none;margin-top:12px;font-size:17px}
-.btn-yellow{background:#facc15;color:black}
-.btn-red{background:#ef4444;color:white}
-.yellow{color:#facc15}.green{color:#22c55e}.red{color:#ef4444}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.center{text-align:center}
-.pattern{background:white;color:black;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:12px}
-.pattern img{border-radius:0;height:170px;object-fit:cover}
-.pattern h3{margin:8px 0 4px;font-size:18px}
-.pattern p{color:#555;font-size:14px;padding:0 8px}
-.buy{background:#22c55e;color:white;border:0;padding:7px 18px;border-radius:20px;font-weight:bold;margin-top:8px}
-.sell{background:#ef4444;color:white;border:0;padding:7px 18px;border-radius:20px;font-weight:bold;margin-top:8px}
-.video{display:block;background:#162f4d;padding:16px;border-radius:14px;text-align:center;color:white;text-decoration:none;margin-bottom:10px;border:1px solid #2a4a7a}
-.founder-box{border:2px solid #facc15;border-radius:20px;padding:18px;text-align:center;background:#0f233f}
-.founder-img{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #facc15;margin:0 auto 10px}
-.gallery-img{border:2px solid #facc15;border-radius:16px;height:200px;object-fit:cover}
-.tab{padding:10px 20px;border-radius:20px;font-weight:bold;border:0;cursor:pointer}
-.tab-active{background:#facc15;color:black} .tab-off{background:#333;color:white}
-input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2a4a7a;background:#0a1a2f;color:white;margin:8px 0;font-size:16px}
-.wallet{background:linear-gradient(135deg,#facc15,#f59e0b);color:black;border-radius:16px;padding:18px;text-align:center}
-.wallet h3{font-size:15px} .wallet h1{font-size:34px;color:black;margin:5px 0}
-.method{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.method button{flex:1;padding:10px;border-radius:20px;border:1px solid #2a4a7a;background:#162f4d;color:white;font-weight:bold;cursor:pointer}
-.method button.active{background:#facc15;color:black}
+body{background:#0b0e11;color:#eaecef;font-size:12px}
+.top{background:#0b0e11;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e2329;position:sticky;top:0}
+.logo{color:#f0b90b;font-weight:bold;font-size:15px}
+.logo span{color:white}
+.top-r{color:#848e9c;font-size:11px}
+.pair{padding:10px 12px;display:flex;justify-content:space-between;border-bottom:1px solid #1e2329}
+.pair b{font-size:14px}
+.green{color:#0ecb81}.red{color:#f6465d}.gray{color:#848e9c}
+.tabs{display:flex;gap:15px;padding:10px 12px;border-bottom:1px solid #1e2329;color:#848e9c}
+.tabs b{color:white;border-bottom:2px solid #f0b90b;padding-bottom:5px}
+.chart{height:190px;background:#131722;margin:10px;border-radius:8px;padding:10px;position:relative;overflow:hidden}
+.candle{position:absolute;bottom:30px;width:8px;background:#0ecb81;border-radius:2px}
+.candle.r{background:#f6465d}
+.card{margin:10px;background:#131722;border-radius:8px;padding:12px}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1e2329}
+.btn-row{display:flex;gap:10px;margin:10px}
+.btn{flex:1;padding:12px;border:none;border-radius:6px;font-weight:bold;font-size:13px;color:white}
+.buy{background:#0ecb81}.sell{background:#f6465d}
+input,select{width:100%;padding:10px;margin:6px 0;background:#0b0e11;border:1px solid #2b3139;color:white;border-radius:6px;font-size:12px}
+label{color:#848e9c;font-size:11px}
+.wallet{display:flex;justify-content:space-between;align-items:center}
+.wallet b{font-size:16px}
+.small{font-size:11px;color:#848e9c}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b0e11;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #1e2329;font-size:11px;color:#848e9c}
+.nav b{color:#f0b90b}
+.pb{height:60px}
+.badge{background:#f0b90b;color:black;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:bold}
 </style>
 </head>
 <body>
 
-<h1>TM TRADINGX<br><span>LEARN • TRADE • EARN</span></h1>
-<button onclick="alert('Upar 3 Dots Dabao → Add to Home Screen Dabao → App Ban Jayega!')" style="width:100%;background:#facc15;color:black;padding:14px;border-radius:30px;font-weight:bold;border:0;font-size:16px">📱 APP INSTALL KARO</button>
+<div class="top">
+<div class="logo">TM <span>TradingX</span></div>
+<div class="top-r">PRO • LIVE</div>
+</div>
 
-<!-- WALLET + DEPOSIT / WITHDRAWAL -->
+<div class="pair">
+<div><b>XAUUSD</b> <span class="gray">Gold / USD</span><br><span class="green" id="price">$2,650.25</span> <span class="green">+0.42%</span></div>
+<div style="text-align:right"><span class="small">24h High</span><br>2,665.40<br><span class="small">24h Low</span><br>2,631.10</div>
+</div>
+
+<div class="tabs"><b>Chart</b><span>Order Book</span><span>Trades</span><span>Info</span></div>
+
+<div class="chart" id="chart">
+<div class="candle" style="left:10px;height:60px"></div>
+<div class="candle r" style="left:30px;height:40px"></div>
+<div class="candle" style="left:50px;height:80px"></div>
+<div class="candle" style="left:70px;height:50px"></div>
+<div class="candle r" style="left:90px;height:70px"></div>
+<div class="candle" style="left:110px;height:90px"></div>
+<div class="candle" style="left:130px;height:45px"></div>
+<div class="candle r" style="left:150px;height:65px"></div>
+<div class="candle" style="left:170px;height:100px"></div>
+<div class="candle" style="left:190px;height:55px"></div>
+<div class="candle" style="left:210px;height:75px"></div>
+<div class="candle r" style="left:230px;height:35px"></div>
+<div class="candle" style="left:250px;height:85px"></div>
+<div style="position:absolute;bottom:8px;left:10px;color:#848e9c">1m • 5m • 15m • 1h • 4h • 1D</div>
+<div style="position:absolute;top:10px;right:10px" class="badge" id="signal">SIGNAL: WAIT</div>
+</div>
+
+<div class="card wallet">
+<div><span class="small">Available Balance</span><br><b>$0.00</b><br><span class="small">Demo - Will Become Real After Deposit</span></div>
+<div><span class="badge">DEPOSIT</span></div>
+</div>
+
 <div class="card">
-<h2>💰 MY WALLET</h2>
-<div class="wallet"><h3>Available Balance</h3><h1>$ 0.00</h1><p>Demo Balance - Deposit Ke Baad Real Hoga</p></div>
-<br>
-<div class="grid">
-<button onclick="showDW('deposit')" id="btnDep" class="tab tab-active" style="padding:14px">⬇️ DEPOSIT</button>
-<button onclick="showDW('withdraw')" id="btnWit" class="tab tab-off" style="padding:14px">⬆️ WITHDRAWAL</button>
+<div style="display:flex;justify-content:space-between"><b>Place Order</b><span class="small">Market</span></div>
+<label>Enter Amount</label>
+<input type="number" placeholder="Enter Amount e.g. 100">
+<label>Select Payment Method</label>
+<select><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option>USDT (TRC20)</option></select>
+<label>Your JazzCash / Easypaisa Number</label>
+<input type="text" placeholder="Enter Your Number">
+<label>Transaction ID (Optional)</label>
+<input type="text" placeholder="Enter Transaction ID">
+<div class="btn-row" style="margin:10px 0 0 0">
+<button class="btn buy" onclick="trade('BUY')">BUY / LONG</button>
+<button class="btn sell" onclick="trade('SELL')">SELL / SHORT</button>
+</div>
 </div>
 
-<!-- DEPOSIT BOX -->
-<div id="boxDeposit">
-<h2 class="green">⬇️ DEPOSIT MONEY</h2>
-<p style="color:#aaa;font-size:14px">Minimum Deposit: Rs 500 / $5 / 5 USDT</p>
-<label style="font-size:14px">Amount Likho:</label>
-<input type="number" id="depAmt" placeholder="Example: 5000">
-<label style="font-size:14px">Method Select Karo:</label>
-<div class="method" id="depMethods">
-<button onclick="selMethod(this,'dep')" class="active">📱 JazzCash</button>
-<button onclick="selMethod(this,'dep')">📱 Easypaisa</button>
-<button onclick="selMethod(this,'dep')">🏦 Bank Transfer</button>
-<button onclick="selMethod(this,'dep')">🟠 USDT (TRC20)</button>
-</div>
-<input type="text" placeholder="Apna JazzCash / Easypaisa Number">
-<input type="text" placeholder="Transaction ID / Screenshot Link (Optional)">
-<a class="btn" href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Bhai%2C%20Mujhe%20Deposit%20Karna%20Hai%20TM%20TradingX%20Me" target="_blank">✅ DEPOSIT REQUEST BHEJO - WhatsApp Pe</a>
-<p style="font-size:12px;color:#aaa;margin-top:8px" class="center">Deposit 5-10 Minute Me Approve Hoga - Screenshot WhatsApp Pe Bhej Dein</p>
+<div class="card">
+<b>Order Book</b>
+<div class="row"><span class="red">2,650.40</span><span>0.45</span><span class="gray">1,192</span></div>
+<div class="row"><span class="red">2,650.30</span><span>0.82</span><span class="gray">2,171</span></div>
+<div class="row"><span class="red">2,650.25</span><span>1.10</span><span class="gray">2,915</span></div>
+<div class="row"><span class="green">2,650.20</span><span>0.65</span><span class="gray">1,722</span></div>
+<div class="row"><span class="green">2,650.10</span><span>0.90</span><span class="gray">2,385</span></div>
+<div class="row"><span class="green">2,650.00</span><span>1.25</span><span class="gray">3,312</span></div>
 </div>
 
-<!-- WITHDRAW BOX -->
-<div id="boxWithdraw" style="display:none">
-<h2 class="red">⬆️ WITHDRAWAL MONEY</h2>
-<p style="color:#aaa;font-size:14px">Minimum Withdrawal: Rs 1000 / $10 / 10 USDT</p>
-<label style="font-size:14px">Amount Likho:</label>
-<input type="number" placeholder="Example: 10000">
-<label style="font-size:14px">Method Select Karo:</label>
-<div class="method">
-<button onclick="selMethod(this,'wit')" class="active">📱 JazzCash</button>
-<button onclick="selMethod(this,'wit')">📱 Easypaisa</button>
-<button onclick="selMethod(this,'wit')">🏦 Bank Transfer</button>
-<button onclick="selMethod(this,'wit')">🟠 USDT (TRC20)</button>
+<div class="card">
+<b>Recent Trades</b>
+<div class="row"><span class="green">BUY 0.10 @ 2,650.20</span><span class="gray">12:54:10</span></div>
+<div class="row"><span class="red">SELL 0.25 @ 2,650.15</span><span class="gray">12:54:02</span></div>
+<div class="row"><span class="green">BUY 0.05 @ 2,650.25</span><span class="gray">12:53:48</span></div>
 </div>
-<input type="text" placeholder="Apna JazzCash / Easypaisa / Bank Account Number">
-<input type="text" placeholder="Account Holder Name">
-<a class="btn btn-red" href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Bhai%2C%20Mujhe%20Withdrawal%20Chahiye%20TM%20TradingX%20Se" target="_blank">✅ WITHDRAWAL REQUEST BHEJO - WhatsApp Pe</a>
-<p style="font-size:12px;color:#aaa;margin-top:8px" class="center">Withdrawal 30 Min - 2 Hours Me Mil Jayega - Working Hours Me</p>
-</div>
+
+<div class="pb"></div>
+<div class="nav"><span><b>Home</b></span><span>Markets</span><span>Trade</span><span>Wallet</span><span>Profile</span></div>
 
 <script>
-function showDW(t){
-document.getElementById('boxDeposit').style.display = t==='deposit' ? 'block':'none';
-document.getElementById('boxWithdraw').style.display = t==='withdraw' ? 'block':'none';
-document.getElementById('btnDep').className = t==='deposit' ? 'tab tab-active':'tab tab-off';
-document.getElementById('btnWit').className = t==='withdraw' ? 'tab tab-active':'tab tab-off';
-}
-function selMethod(btn, type){
-let parent = btn.parentElement;
-parent.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+async function trade(t){
+try{
+let r=await fetch('/api/signal');let d=await r.json();
+document.getElementById('signal').innerText='SIGNAL: '+d.signal;
+}catch(e){document.getElementById('signal').innerText='SIGNAL: '+t;}
+alert(t+' Order Placed - Demo Mode');
 }
 </script>
-</div>
-
-<!-- CHART -->
-<div class="card">
-<h2>📈 LIVE CHART</h2>
-<button class="tab tab-active" id="btnBTC" onclick="showChart('btc')">🟠 BTC/USDT</button>
-<button class="tab tab-off" id="btnGold" onclick="showChart('gold')">🟡 GOLD</button>
-<br><br>
-<div id="chartBTC"><div id="tv_btc"></div><p style="margin-top:8px">Pair: <b class="yellow">BTC/USDT - BINANCE</b></p></div>
-<div id="chartGold" style="display:none"><div id="tv_gold"></div><p style="margin-top:8px">Pair: <b class="yellow">GOLD / USD - OANDA</b></p></div>
-<script src="https://s3.tradingview.com/tv.js"></script>
-<script>
-function showChart(t){
-document.getElementById('chartBTC').style.display = t==='btc' ? 'block':'none';
-document.getElementById('chartGold').style.display = t==='gold' ? 'block':'none';
-document.getElementById('btnBTC').className = t==='btc' ? 'tab tab-active':'tab tab-off';
-document.getElementById('btnGold').className = t==='gold' ? 'tab tab-active':'tab tab-off';
-}
-new TradingView.widget({"width":"100%","height":450,"symbol":"BINANCE:BTCUSDT","interval":"15","timezone":"Asia/Karachi","theme":"dark","style":"1","locale":"en","container_id":"tv_btc"});
-new TradingView.widget({"width":"100%","height":450,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Karachi","theme":"dark","style":"1","locale":"en","container_id":"tv_gold"});
-</script>
-</div>
-
-<!-- PATTERNS -->
-<div class="card">
-<h2>🕯️ CANDLE PATTERNS</h2>
-<h2 class="green">🟢 BUY PATTERNS</h2>
-<div class="grid">
-<div class="pattern"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><h3>🔨 Hammer</h3><p>Downtrend Ke Baad Aaye To</p><button class="buy">↑ BUY</button></div>
-<div class="pattern"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600"><h3>🟢 Bullish Engulfing</h3><p>Green Candle Red Ko Cover Kare</p><button class="buy">↑ BUY</button></div>
-<div class="pattern"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600"><h3>🌅 Morning Star</h3><p>3 Candle - Up Reversal</p><button class="buy">↑ BUY</button></div>
-<div class="pattern"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><h3>📌 Piercing Line</h3><p>Strong Bullish Reversal</p><button class="buy">↑ BUY</button></div>
-</div>
-<h2 class="red">🔴 SELL PATTERNS</h2>
-<div class="grid">
-<div class="pattern"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600"><h3>⭐ Shooting Star</h3><p>Uptrend Ke Baad Aaye To</p><button class="sell">↓ SELL</button></div>
-<div class="pattern"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600"><h3>🔴 Bearish Engulfing</h3><p>Red Candle Green Ko Cover Kare</p><button class="sell">↓ SELL</button></div>
-<div class="pattern"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><h3>🌇 Evening Star</h3><p>3 Candle - Down Reversal</p><button class="sell">↓ SELL</button></div>
-<div class="pattern"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600"><h3>☁️ Dark Cloud Cover</h3><p>Strong Bearish Reversal</p><button class="sell">↓ SELL</button></div>
-</div>
-</div>
-
-<!-- VIDEOS -->
-<div class="card">
-<h2>🎥 LEARN VIDEOS</h2>
-<a class="video" href="https://www.youtube.com/results?search_query=candlestick+patterns+full+course" target="_blank">▶️ 1. Candlestick Patterns - Full Course<br><small style="color:#facc15">Tap Karke YouTube Pe Dekho →</small></a>
-<a class="video" href="https://www.youtube.com/results?search_query=head+and+shoulders+pattern+trading" target="_blank">▶️ 2. Head & Shoulders Pattern<br><small style="color:#facc15">Tap Karke YouTube Pe Dekho →</small></a>
-<a class="video" href="https://www.youtube.com/results?search_query=double+top+double+bottom+pattern" target="_blank">▶️ 3. Double Top & Double Bottom<br><small style="color:#facc15">Tap Karke YouTube Pe Dekho →</small></a>
-<a class="video" href="https://www.youtube.com/results?search_query=triangle+pattern+breakout+trading" target="_blank">▶️ 4. Triangle Pattern - Breakout<br><small style="color:#facc15">Tap Karke YouTube Pe Dekho →</small></a>
-</div>
-
-<!-- FOUNDER -->
-<div class="founder-box">
-<img class="founder-img" src="https://i.ibb.co/R47N799z/founder.jpg" alt="Tahir Manzoor">
-<h2 style="text-align:center;margin:5px 0">Tahir <span class="yellow">MANZOOR</span></h2>
-<p style="color:#facc15;font-weight:bold">👑 FOUNDER & PRO TRADER - TM TRADINGX</p>
-<p style="color:#aaa;margin:10px 0;line-height:1.6">5+ Years Experience in Forex, Crypto & Gold Trading.<br>Helping Beginners To Trade Smarter & Earn Consistently.</p>
-<a class="btn" href="https://wa.me/923000000000">💬 CHAT WITH FOUNDER →</a>
-<a class="btn btn-yellow" href="mailto:manzoort555@gmail.com">📧 manzoort555@gmail.com</a>
-<p style="margin-top:12px;color:#aaa">📍 Pakistan | Dubai</p>
-<h2>📸 FOUNDER GALLERY</h2>
-<div class="grid">
-<img class="gallery-img" src="https://i.ibb.co/XZzvFBgt/founder2.jpg">
-<img class="gallery-img" src="https://i.ibb.co/vC0Q7bLq/founder3.jpg">
-<img class="gallery-img" src="https://i.ibb.co/LD8FBr1z/founder4.jpg">
-<img class="gallery-img" src="https://i.ibb.co/qMWDKj1C/founder5.jpg">
-<img class="gallery-img" src="https://i.ibb.co/QvpF270x/founder6.jpg">
-<img class="gallery-img" src="https://i.ibb.co/v6BhZz0M/founder7.jpg">
-<img class="gallery-img" src="https://i.ibb.co/zhQ4Pfqm/FOUNDER-2.jpg">
-<img class="gallery-img" src="https://i.ibb.co/gFVDDgr9/FOUNDER-3.jpg">
-</div>
-</div>
-
-<p class="center" style="margin:20px 0;color:#888">© 2026 TM TradingX - Tahir Manzoor<br>Risk Warning: Trading Me Risk Hai</p>
 </body>
 </html>
