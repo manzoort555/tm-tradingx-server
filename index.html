@@ -243,42 +243,5 @@ function render(){ if(!tab) return; const q=(document.getElementById('search').v
 async function load(){ try{ const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+Object.values(ids).join(',')+'&vs_currencies=usd&include_24hr_change=true'); const j=await r.json(); data.forEach(d=>{ if(ids[d.s]&&j[ids[d.s]]){d.p=j[ids[d.s]].usd; d.c=j[ids[d.s]].usd_24h_change||0;}}); document.getElementById('liveStatus').textContent='🟢 LIVE - Connected • '+new Date().toLocaleTimeString(); if(j.bitcoin) document.getElementById('p-BTC').textContent='$'+j.bitcoin.usd.toLocaleString(); }catch(e){} render(); }
 load(); setInterval(load,5000);
 new TradingView.widget({"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Karachi","theme":"dark","style":"1","locale":"en","container_id":"tv"});
-</script> <!-- TM ADD START -->
-<div style="background:#0b1e3a;border:2px solid #facc15;border-radius:14px;padding:14px;margin:14px">
-<b style="color:#facc15">TRADE PANEL - BUY / SELL</b>
-<p style="color:#94a3b8;font-size:11px">Candle Time</p>
-<button onclick="tmTF('5s')" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">5s</button>
-<button onclick="tmTF('15s')" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">15s</button>
-<button onclick="tmTF('30s')" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">30s</button>
-<button onclick="tmTF('1m')" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">1m</button>
-<button onclick="tmTF('5m')" style="background:#facc15;color:black;border:none;padding:6px 10px;border-radius:5px">5m</button>
-<button onclick="tmTF('15m')" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">15m</button>
-<button onclick="tmTF('1h')" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">1h</button>
-<button onclick="tmTF('4h')" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">4h</button>
-<button onclick="tmTF('1D')" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">1D</button>
-<p style="color:#94a3b8;font-size:11px;margin-top:8px">Trading Time</p>
-<button onclick="tmTT(5)" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">5s</button>
-<button onclick="tmTT(15)" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">15s</button>
-<button onclick="tmTT(30)" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">30s</button>
-<button onclick="tmTT(60)" style="background:#facc15;color:black;border:none;padding:6px 10px;border-radius:5px">1m</button>
-<button onclick="tmTT(300)" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">5m</button>
-<button onclick="tmTT(900)" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">15m</button>
-<button onclick="tmTT(3600)" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">1h</button>
-<button onclick="tmTT(14400)" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">4h</button>
-<button onclick="tmTT(86400)" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:5px">1D</button>
-<p id="tmTimer" style="color:#facc15;font-weight:bold;font-size:12px;margin-top:8px">Time Left: 60s | TF: 5m</p>
-<input id="tmAmt" type="number" value="10" placeholder="Amount" style="width:100%;padding:10px;border-radius:6px;background:#0b0e11;color:white;border:1px solid #334155;margin:6px 0">
-<div style="display:flex;gap:8px"><button onclick="tmTrade('BUY')" style="flex:1;background:#22c55e;color:white;border:none;padding:12px;border-radius:8px;font-weight:bold">BUY / UP</button><button onclick="tmTrade('SELL')" style="flex:1;background:#ef4444;color:white;border:none;padding:12px;border-radius:8px;font-weight:bold">SELL / DOWN</button></div>
-<p id="tmStatus" style="color:#94a3b8;font-size:11px;margin-top:6px">Status: Waiting...</p>
-<p style="color:#94a3b8;font-size:11px">Total P&L: <b id="tmPnl" style="color:#22c55e">$0.00</b> | Win: <b id="tmWin" style="color:#22c55e">0</b> | Loss: <b id="tmLoss" style="color:#ef4444">0</b> | Win Rate: <b id="tmRate">0%</b></p>
-<b style="color:#facc15;font-size:13px">Trading History</b>
-<table style="width:100%;font-size:11px;color:white;border-collapse:collapse"><tr style="color:#94a3b8"><th>Time</th><th>Side</th><th>Amount</th><th>P&L</th><th>Status</th></tr><tbody id="tmHist"><tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:8px">No Trades Yet</td></tr></tbody></table>
-</div>
-<script>
-let tmTf='5m',tmSec=60,tmPnl=0,tmW=0,tmL=0,tmH=[];
-function tmTF(t){tmTf=t;document.getElementById('tmTimer').innerText='Time Left: '+tmSec+'s | TF: '+t;}
-function tmTT(s){tmSec=s;tmStart(s);}
-let tmCd=null;function tmStart(s){clearInterval(tmCd);let l=s;tmCd=setInterval(()=>{l--;document.getElementById('tmTimer').innerText='Time Left: '+l+'s | TF: '+tmTf;if(l<=0)clearInterval(tmCd);},1000);}
-function tmTrade(side){let amt=parseFloat(document.getElementById('tmAmt').value)||10;let entry=3657.89;document.getElementById('tmStatus').innerText='Status: '+side+' $'+amt+' Placed - TF: '+tmTf;tmStart(tmSec);setTimeout(()=>{let exit=entry+(Math.random()*20-10);let pnl=side==='BUY'?(exit-entry)*0.1*amt/10:(entry-exit)*0.1*amt/10;tmPnl+=pnl;if(pnl>=0)tmW++;else tmL++;let tot=tmW+tmL;document.getElementById('tmPnl').innerText=(tmPnl>=0?'+$':'-$')+Math.abs(tmPnl).toFixed(2);document.getElementById('tmWin').innerText=tmW;document.getElementById('tmLoss').innerText=tmL;document.getElementById('tmRate').innerText=(tot>0?Math.round(tmW/tot*100):0)+'%';tmH.unshift({t:new Date().toLocaleTimeString(),side,amt,pnl});document.getElementById('tmHist').innerHTML=tmH.map(h=>`<tr><td>${h.t}</td><td>${h.side}</td><td>$${h.amt}</td><td>${h.pnl>=0?'+$':'-$'}${Math.abs(h.pnl).toFixed(2)}</td><td>${h.pnl>=0?'WIN':'LOSS'}</td></tr>`).join('');document.getElementById('tmStatus').innerText='Status: Closed - P&L: '+(pnl>=0?'+$':'-$')+Math.abs(pnl).toFixed(2);},tmSec*1000);}
-tmStart(60);
-</script><!-- TM ADD END --></body></html>
+</script>
+</body></html>
