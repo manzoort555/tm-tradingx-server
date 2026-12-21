@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TM TradingX</title>
+<title>TM TradingX - Tahir Manzoor</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0e13;color:#fff;padding-bottom:80px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#12151d;border-bottom:1px solid #222}
+body{background:#0b0e13;color:#fff;padding-bottom:90px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#12151d;border-bottom:1px solid #222;position:sticky;top:0;z-index:20}
 .logo{font-weight:900;font-size:20px;color:#facc15}.logo span{color:#fff}
 .demo{background:#facc15;color:#000;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900}
 .bal{font-weight:900;font-size:16px}
@@ -15,109 +15,108 @@ body{background:#0b0e13;color:#fff;padding-bottom:80px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px}
 .tabs div{padding:8px 14px;background:#1a1e28;border-radius:20px;font-size:13px;white-space:nowrap;color:#aaa}
 .tabs div.on{background:#fff;color:#000;font-weight:bold}
-.main{display:flex;gap:10px;padding:0 10px}
-.chartBox{flex:2;background:#000;border-radius:14px;height:340px;position:relative;overflow:hidden;border:1px solid #222}
+.main{padding:0 10px}
+.chartBox{background:#000;border-radius:14px;height:320px;position:relative;overflow:hidden;border:1px solid #222}
 canvas{width:100%;height:100%}
 .priceTag{position:absolute;right:0;top:45%;background:#e5e7eb;color:#000;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:bold}
-.live{position:absolute;left:10px;top:10px;background:#ef4444;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.panel{flex:1;background:#151922;border:1px solid #222;border-radius:14px;padding:12px;min-width:150px}
+.live{position:absolute;left:10px;top:10px;background:#ef4444;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;z-index:2}
+.panel{background:#151922;border:1px solid #222;border-radius:14px;padding:12px;margin-top:10px}
 .panel label{font-size:12px;color:#aaa}
 .ctl{display:flex;justify-content:space-between;align-items:center;background:#0b0e13;border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0 12px}
-.ctl button{background:none;border:none;color:#fff;font-size:22px}
-.ctl b{font-size:15px}
-.up{width:100%;background:#22c55e;color:#000;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:16px;margin-top:6px}
-.down{width:100%;background:#ef4444;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:16px;margin-top:8px}
-.profit{text-align:center;color:#22c55e;font-size:12px;margin-top:8px}
+.ctl button{background:none;border:none;color:#fff;font-size:22px;padding:0 10px}
+.up{width:100%;background:#22c55e;color:#000;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;margin-top:6px}
+.down{width:100%;background:#ef4444;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;margin-top:8px}
 .card{background:#151922;border:1px solid #222;border-radius:14px;padding:14px;margin:12px 10px}
-.card h3{margin-bottom:8px;font-size:16px}
-.rateRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{background:#0b0e13;border:1px solid #2a2e38;border-radius:12px;padding:12px}
-.item img{width:100%;border-radius:8px;height:90px;object-fit:cover}
-.item p{font-size:12px;color:#aaa;margin-top:6px}
-.founders{display:flex;gap:10px;overflow-x:auto}
-.founders img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #facc15}
+.founderPic{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid #facc15;display:block;margin:0 auto}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:14px;border:2px solid #facc15}
 .video{display:block;background:#000;border:1px solid #333;border-radius:12px;padding:12px;text-decoration:none;color:#fff;margin-bottom:8px}
-.chatBtn{display:block;background:#facc15;color:#000;text-align:center;padding:14px;border-radius:30px;font-weight:900;text-decoration:none;margin-top:10px}
+.chatBtn{display:block;background:#22c55e;color:#fff;text-align:center;padding:14px;border-radius:30px;font-weight:900;text-decoration:none;margin-top:10px}
 .btn{width:100%;padding:12px;background:#22c55e;border:none;border-radius:10px;font-weight:900;margin-top:8px}
 input,select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0b0e13;color:#fff}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#12151d;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222;z-index:10}
-.bottom div{text-align:center;font-size:12px;color:#888;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#12151d;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222;z-index:30}
+.bottom div{text-align:center;font-size:12px;color:#888}
 .bottom div.on{color:#fff}
-.page{display:none;padding:0}.page.on{display:block}
-.signalBox{background:#0b0e13;border:1px solid #22c55e;border-radius:12px;padding:12px;text-align:center}
+.page{display:none}.page.on{display:block}
+.signalBox{background:#0b0e13;border:1px solid #22c55e;border-radius:12px;padding:12px;text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
-<div class="top">
-<div class="logo">TM <span>TradingX</span></div>
-<div><span class="demo">DEMO</span> <span class="bal" id="balTop">$ 10,000.00</span></div>
-<button class="dep" onclick="showPage('wallet')">DEPOSIT</button>
-</div>
+<div class="top"><div class="logo">TM <span>TradingX</span></div><div><span class="demo">DEMO</span> <span class="bal" id="balTop">$ 10,000.00</span></div><button class="dep" onclick="showPage('wallet')">DEPOSIT</button></div>
+
 <div id="pg-terminal" class="page on">
-<div class="tabs"><div class="on">Fixed Time</div><div>Forex</div><div>Stocks</div><div>crypto</div><div>InZone</div></div>
+<div class="tabs"><div class="on">Fixed Time</div><div>Forex</div><div>Stocks</div><div>Crypto</div></div>
 <div class="main">
-<div class="chartBox">
-<span class="live">● LIVE</span>
-<canvas id="chart"></canvas>
-<div class="priceTag" id="priceTag">68,333.24</div>
-</div>
+<div class="chartBox"><span class="live">● LIVE</span><canvas id="chart"></canvas><div class="priceTag" id="priceTag">68,333.24</div></div>
 <div class="panel">
-<label>ASSET</label>
-<select id="asset" onchange="changeAsset()"><option>BTC / USDT</option><option>EUR / USD</option><option>XAUUSD - Gold</option><option>GBP / USD</option></select>
-<label>AMOUNT</label>
-<div class="ctl"><button onclick="chgAmt(-10)">-</button><b id="amt">$ 100</b><button onclick="chgAmt(10)">+</button></div>
-<label>TIME</label>
-<div class="ctl"><button onclick="chgTime(-1)">-</button><b id="tme">1m</b><button onclick="chgTime(1)">+</button></div>
-<div class="signalBox"><b id="sigText">SIGNAL: WAIT...</b><br><span style="font-size:12px;color:#aaa" id="sigPair">BTC / USDT • Live</span><br><button class="btn" onclick="getSignal()" style="background:#facc15;color:#000">GET LIVE SIGNAL</button></div>
-<button class="up" onclick="trade('UP')">UP ↑</button>
-<button class="down" onclick="trade('DOWN')">DOWN ↓</button>
-<div class="profit" id="profitTxt">Potential Profit: + $93.00 (93%)</div>
+<label>ASSET</label><select id="asset"><option>BTC / USDT</option><option>EUR / USD</option><option>XAUUSD - Gold</option><option>GBP / USD</option></select>
+<label>AMOUNT</label><div class="ctl"><button onclick="chgAmt(-10)">-</button><b id="amt">$ 100</b><button onclick="chgAmt(10)">+</button></div>
+<label>TIME</label><div class="ctl"><button onclick="chgTime(-1)">-</button><b id="tme">1m</b><button onclick="chgTime(1)">+</button></div>
+<div class="signalBox"><b id="sigText">SIGNAL: WAIT...</b><br><button class="btn" onclick="getSignal()" style="background:#facc15;color:#000">GET LIVE SIGNAL</button></div>
+<button class="up" onclick="trade('UP')">UP ↑</button><button class="down" onclick="trade('DOWN')">DOWN ↓</button>
+<div style="text-align:center;color:#22c55e;font-size:12px;margin-top:8px" id="profitTxt">Potential Profit: + $93.00 (93%)</div>
 </div>
 </div>
+
 <div class="card">
-<h3>📈 Live Rates - Forex Factory + Binance</h3>
-<div class="rateRow"><span>BTC / USDT - Binance</span><b style="color:#22c55e" id="rBtc">$ 68,333.24</b></div>
-<div class="rateRow"><span>EUR / USD - Forex Factory</span><b style="color:#22c55e" id="rEur">1.0845</b></div>
-<div class="rateRow"><span>XAUUSD - Gold</span><b style="color:#facc15" id="rGold">$ 2,650.10</b></div>
-<div class="rateRow"><span>GBP / USD</span><b style="color:#ef4444" id="rGbp">1.2720</b></div>
-<a href="https://www.forexfactory.com/calendar" target="_blank" style="color:#22c55e;font-size:13px">View Full Forex Factory Calendar →</a>
+<h3>📈 LIVE RATES - TRADINGVIEW</h3>
+<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{"symbols":[{"proName":"OANDA:XAUUSD","title":"GOLD"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"BINANCE:BTCUSDT","title":"BTC"},{"proName":"FX:GBPUSD","title":"GBP/USD"}],"colorTheme":"dark","isTransparent":false,"displayMode":"adaptive","locale":"en"}
+</script></div>
+<p style="font-size:12px;color:#aaa;margin-top:8px"><a href="https://www.forexfactory.com/calendar" target="_blank" style="color:#22c55e">Forex Factory Calendar →</a> | <a href="https://www.binance.com" target="_blank" style="color:#facc15">Binance →</a></p>
 </div>
+
+<div class="card" style="text-align:center;border:2px solid #facc15">
+<img class="founderPic" src="https://i.ibb.co/v8W7KLj/founder.jpg" alt="Tahir Manzoor">
+<h2 style="color:#facc15;margin-top:10px">Tahir MANZOOR</h2>
+<p style="color:#facc15;font-weight:bold">👑 FOUNDER & PRO TRADER - TM TRADINGX</p>
+<p style="color:#aaa;font-size:13px;margin-top:8px">5+ Years Experience in Forex, Crypto & Gold Trading.<br>Helping Beginners To Trade Smarter & Earn Consistently.</p>
+<a class="chatBtn" href="https://wa.me/923065169265?text=Salam%20Chat%20With%20Founder">💬 CHAT WITH FOUNDER →</a>
+<p style="background:#facc15;color:#000;padding:10px;border-radius:20px;font-weight:bold;margin-top:10px">📧 manzoort555@gmail.com</p>
+</div>
+
 <div class="card">
-<h3>👑 Our Founders</h3>
-<div class="founders">
-<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="Founder 1">
-<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200" alt="Founder 2">
-<img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200" alt="Founder 3">
+<h3>📸 TM TradingX Gallery - Same Tumhari Pics</h3>
+<div class="gallery">
+<img src="https://i.ibb.co/v8W7KLj/founder.jpg" alt="founder">
+<img src="https://i.ibb.co/0yVLHgTF/founder2.jpg" alt="founder2">
+<img src="https://i.ibb.co/wr68PNBY/founder3.jpg" alt="founder3">
+<img src="https://i.ibb.co/JVMrfzh/founder4.jpg" alt="founder4">
+<img src="https://i.ibb.co/35Z9rQ6c/founder5.jpg" alt="founder5">
+<img src="https://i.ibb.co/prsynf60/founder6.jpg" alt="founder6">
+<img src="https://i.ibb.co/GDFnf9F/founder7.jpg" alt="founder7">
+<img src="https://i.ibb.co/q3G937Wj/founder9.jpg" alt="founder9">
+<img src="https://i.ibb.co/ymBqGSSr/FOUNDER-3.jpg" alt="FOUNDER-3">
+<img src="https://i.ibb.co/zHsf7qH9/FOUNDER-2.jpg" alt="FOUNDER-2">
+<img src="https://i.ibb.co/dJbgW238/FOUNDER-4.jpg" alt="FOUNDER-4">
 </div>
-<p style="font-size:12px;color:#aaa;margin-top:8px">Apni Founder Pics Bhej Do Bhai - Main Yahan Laga Dunga - Ye Demo Pics Hain.</p>
+<p style="text-align:center;color:#aaa;font-size:12px;margin-top:10px">© 2026 TM TradingX - Tahir Manzoor<br>Risk Warning: Trading Me Risk Hai</p>
 </div>
+
 <div class="card">
 <h3>📚 Chart Patterns + Learning Videos</h3>
-<div class="grid">
-<div class="item"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400"><b>Head & Shoulder</b><p>Reversal Pattern</p></div>
-<div class="item"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400"><b>Double Top</b><p>Reversal Pattern</p></div>
-<div class="item"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=400"><b>Triangle</b><p>Continuation</p></div>
-<div class="item"><img src="https://images.unsplash.com/photo-1612010167108-ae8e9d5c3e27?w=400"><b>Flag Pattern</b><p>Continuation</p></div>
-</div>
-<a class="video" href="https://www.youtube.com/results?search_query=chart+patterns+trading+for+beginners" target="_blank">▶️ Learning Video 1 - Chart Patterns Full Course</a>
-<a class="video" href="https://www.youtube.com/results?search_query=olymp+trade+strategy+for+beginners" target="_blank">▶️ Learning Video 2 - Olymp Style Strategy</a>
-<a class="video" href="https://www.youtube.com/results?search_query=forex+trading+for+beginners+urdu" target="_blank">▶️ Learning Video 3 - Forex Urdu Me Seekho</a>
+<a class="video" href="https://www.youtube.com/results?search_query=chart+patterns+trading+for+beginners" target="_blank">▶️ Video 1 - Chart Patterns Full Course</a>
+<a class="video" href="https://www.youtube.com/results?search_query=olymp+trade+strategy+for+beginners" target="_blank">▶️ Video 2 - Olymp Style Strategy</a>
+<a class="video" href="https://www.youtube.com/results?search_query=forex+trading+for+beginners+urdu" target="_blank">▶️ Video 3 - Forex Urdu Me Seekho</a>
 </div>
 </div>
+
 <div id="pg-wallet" class="page">
-<div class="card"><h3>My Wallet</h3><p>Balance: <b id="bal2">$ 10,000.00 Demo</b></p><p style="font-size:12px;color:#aaa">Demo Balance - Deposit Ke Baad Real Hoga</p></div>
-<div class="card"><h3>Deposit</h3><input id="depAmt" type="number" placeholder="Amount e.g. 5000"><select><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option>USDT - Binance</option></select><input placeholder="Apna Number"><button class="btn" onclick="alert('Deposit Request Bhej Di Bhai!')">SUBMIT DEPOSIT</button></div>
-<div class="card"><h3>Binance Pay</h3><p style="font-size:13px;color:#aaa">Binance Se Deposit Karo - Fast & Secure</p><a href="https://www.binance.com" target="_blank" style="color:#facc15">Open Binance →</a></div>
+<div class="card"><h3>My Wallet</h3><p>Balance: <b id="bal2">$ 10,000.00 Demo</b></p></div>
+<div class="card"><h3>Deposit</h3><input type="number" placeholder="Amount e.g. 5000"><select><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option>USDT - Binance</option></select><input placeholder="Apna Number"><button class="btn" onclick="alert('Deposit Request Bhej Di Bhai!')">SUBMIT DEPOSIT</button></div>
 </div>
+
 <div id="pg-chat" class="page">
-<div class="card"><h3>💬 Live Chat + Live Conference</h3><p style="font-size:13px;color:#aaa">24/7 Live Support + Signal Group</p><a class="chatBtn" href="https://wa.me/923065169265?text=Salam%20Live%20Chat%20Signal%20Chahiye">OPEN LIVE CHAT ON WHATSAPP →</a><p style="font-size:12px;color:#aaa;margin-top:10px;text-align:center">Live Conference - Roz Raat 9 Baje - WhatsApp Group Me</p></div>
+<div class="card"><h3>💬 Live Chat + Live Conference</h3><p style="font-size:13px;color:#aaa">24/7 Live Support - Roz Raat 9 Baje Live Conference</p><a class="chatBtn" href="https://wa.me/923065169265?text=Salam%20Live%20Chat%20Signal%20Chahiye">OPEN LIVE CHAT ON WHATSAPP →</a></div>
 <div class="card"><h3>📡 Today Live Signals</h3><p>BTC - BUY - 68,300 → 68,800 ✅<br>EUR/USD - SELL - 1.0845 → 1.0800 ✅<br>Gold - BUY - 2650 → 2665 ⏳</p></div>
 </div>
+
 <div id="pg-profile" class="page">
-<div class="card"><h3>Profile</h3><p><b>TM Trader</b><br><span style="color:#aaa;font-size:13px">ID: 123456 • Status: DEMO</span></p></div>
-<div class="card"><p>⚙️ Settings<br>Password • 2FA • Language</p></div>
+<div class="card"><h3>Profile</h3><p><b>Tahir Manzoor</b><br><span style="color:#aaa;font-size:13px">ID: 123456 • Status: DEMO</span></p></div>
+<div class="card"><p>📞 WhatsApp Pakistan - +92 306 5169265<br>📞 WhatsApp Dubai - +971 58 6394182<br>📧 manzoort555@gmail.com</p></div>
 </div>
+
 <div class="bottom">
 <div onclick="showPage('terminal',this)" class="on">📈<br>Terminal</div>
 <div onclick="showPage('wallet',this)">💳<br>Wallet</div>
@@ -129,12 +128,11 @@ let price=68333.24, bal=10000, amt=100, times=[1,2,5,10], ti=0, points=[];
 for(let i=0;i<60;i++) points.push(price+Math.random()*200-100);
 let c=document.getElementById('chart'), ctx=c.getContext('2d');
 function draw(){ c.width=c.offsetWidth; c.height=c.offsetHeight; ctx.clearRect(0,0,c.width,c.height); ctx.beginPath(); ctx.strokeStyle='#22c55e'; ctx.lineWidth=2; points.forEach((p,i)=>{ let x=i/(points.length-1)*c.width; let y=c.height/2-(p-price)*0.05; if(i==0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); }
-setInterval(()=>{ price+=(Math.random()-0.48)*80; points.push(price); if(points.length>60) points.shift(); document.getElementById('priceTag').innerText=price.toFixed(2); document.getElementById('rBtc').innerText='$ '+price.toFixed(2); draw(); },1000);
+setInterval(()=>{ price+=(Math.random()-0.48)*80; points.push(price); if(points.length>60) points.shift(); document.getElementById('priceTag').innerText=price.toFixed(2); draw(); },1000);
 function chgAmt(v){ amt=Math.max(1,amt+v); document.getElementById('amt').innerText='$ '+amt; document.getElementById('profitTxt').innerText='Potential Profit: + $ '+(amt*0.93).toFixed(2)+' (93%)'; }
 function chgTime(v){ ti=Math.max(0,Math.min(3,ti+v)); document.getElementById('tme').innerText=times[ti]+'m'; }
-function trade(d){ let entry=price; alert(d+' Trade Lag Gaya!\nAmount: $ '+amt+'\nEntry: '+entry.toFixed(2)); setTimeout(()=>{ let win=(d=='UP'&&price>entry)||(d=='DOWN'&&price<entry); if(win){ bal+=amt*0.93; alert('WIN! + $ '+(amt*0.93).toFixed(2)); } else { bal-=amt; alert('LOSS! - $ '+amt); } let t='$ '+bal.toLocaleString(undefined,{minimumFractionDigits:2}); document.getElementById('balTop').innerText=t; document.getElementById('bal2').innerText=t+' Demo'; },3000); }
+function trade(d){ let entry=price; alert(d+' Trade Lag Gaya! Amount: $ '+amt); setTimeout(()=>{ let win=(d=='UP'&&price>entry)||(d=='DOWN'&&price<entry); if(win){ bal+=amt*0.93; alert('WIN! + $ '+(amt*0.93).toFixed(2)); } else { bal-=amt; alert('LOSS! - $ '+amt); } let t='$ '+bal.toLocaleString(undefined,{minimumFractionDigits:2}); document.getElementById('balTop').innerText=t; document.getElementById('bal2').innerText=t+' Demo'; },3000); }
 function getSignal(){ let s=Math.random()>0.5?'BUY 🟢':'SELL 🔴'; document.getElementById('sigText').innerText='SIGNAL: '+s; }
-function changeAsset(){ document.getElementById('sigPair').innerText=document.getElementById('asset').value+' • Live'; }
 function showPage(p,el){ document.querySelectorAll('.page').forEach(x=>x.classList.remove('on')); document.getElementById('pg-'+p).classList.add('on'); document.querySelectorAll('.bottom div').forEach(x=>x.classList.remove('on')); if(el) el.classList.add('on'); }
 draw();
 </script>
