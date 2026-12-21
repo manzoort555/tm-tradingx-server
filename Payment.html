@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:#0a0f1e;color:white;font-family:Arial;padding:12px;max-width:420px;margin:0 auto;overflow-x:hidden}
+button{width:48%;padding:14px;border-radius:12px;border:0;font-weight:bold}
+.dep{background:#facc15}.with{background:#222;color:white;border:1px solid #444}
+.box{background:#111a2e;padding:14px;border-radius:14px;border:1px solid #222;margin-top:12px}
+.opt{background:#1a2438;padding:12px;border-radius:10px;margin:8px 0}
+small{color:#aaa}.addr{color:#facc15;word-break:break-all;font-size:13px}
+.copy{background:#facc15;padding:6px 12px;border-radius:8px}
+</style></head><body>
+<h2 style="text-align:center">TM TRADINGX - PAYMENT</h2>
+<div style="display:flex;gap:8px">
+<button class="dep" onclick="show('deposit')">DEPOSIT</button>
+<button class="with" onclick="show('withdraw')">WITHDRAWAL</button>
+</div>
+<div id="deposit" class="box">
+<h3>Select Deposit Method</h3>
+<div class="opt" onclick="openDetail('Binance UID','554325484')">Binance UID<br><small>Click to view UID</small></div>
+<div class="opt" onclick="openDetail('Binance Pay','UID: 554325484')">Binance Pay<br><small>Click to view</small></div>
+<div class="opt" onclick="openDetail('TRC20 - USDT','TH9hhxaiuptkcKCehqZP6V52q6EXt84V78')">TRC20 - USDT<br><small>Tron Network</small></div>
+<div class="opt" onclick="openDetail('BEP20 - USDT','0x68f0f999c2feaa28d4ec956c2792f06a0b2e2aef')">Wallet - BEP20<br><small>BNB Smart Chain</small></div>
+<div class="opt" onclick="openDetail('Google Pay','Contact on WhatsApp for Google Pay')">Google Pay</div>
+<div class="opt" onclick="openDetail('Apple Pay','Contact on WhatsApp for Apple Pay')">Apple Pay</div>
+<div class="opt" onclick="openDetail('Neteller','Contact on WhatsApp for Neteller')">Neteller</div>
+<div class="opt" onclick="openDetail('Bank Transfer','Contact on WhatsApp for Bank Details')">Bank Transfer</div>
+<div class="opt" onclick="window.open('https://www.binance.com/en/p2p','_blank')">P2P USDT - Buy / Sell<br><small>Buy on Binance P2P</small></div>
+</div>
+<div id="withdraw" class="box" style="display:none">
+<h3>Select Withdrawal Method</h3>
+<div class="opt" onclick="openDetail('Binance UID','554325484')">Binance UID</div>
+<div class="opt" onclick="openDetail('TRC20 - USDT','TH9hhxaiuptkcKCehqZP6V52q6EXt84V78')">TRC20 - USDT</div>
+<div class="opt" onclick="openDetail('BEP20 - USDT','0x68f0f999c2feaa28d4ec956c2792f06a0b2e2aef')">Wallet - BEP20</div>
+<div class="opt" onclick="openDetail('Google Pay / Apple Pay / Neteller / Bank','Contact on WhatsApp')">Google Pay / Apple Pay / Neteller / Bank</div>
+<div class="opt" onclick="window.open('https://www.binance.com/en/p2p','_blank')">P2P USDT - Sell</div>
+</div>
+<div id="detail" class="box" style="display:none">
+<h3 id="dTitle"></h3><p class="addr" id="dAddr"></p>
+<button class="copy" onclick="copyAddr()">COPY</button>
+<p><small>Min Deposit: >0.01 USDT | 1 Confirmation</small></p>
+</div>
+<script>
+function show(id){document.getElementById('deposit').style.display=id=='deposit'?'block':'none';document.getElementById('withdraw').style.display=id=='withdraw'?'block':'none';document.getElementById('detail').style.display='none';}
+function openDetail(t,a){document.getElementById('detail').style.display='block';document.getElementById('dTitle').innerText=t;document.getElementById('dAddr').innerText=a;}
+function copyAddr(){navigator.clipboard.writeText(document.getElementById('dAddr').innerText);alert('Copied!');}
+</script></body></html>
